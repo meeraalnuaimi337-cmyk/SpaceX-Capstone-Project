@@ -1,0 +1,101 @@
+(90, 18) FlightNumber       0
+Date               0
+BoosterVersion     0
+PayloadMass        0
+Orbit              0
+LaunchSite         0
+Outcome            0
+Flights            0
+GridFins           0
+Reused             0
+Legs               0
+LandingPad        26
+Block              0
+ReusedCount        0
+Serial             0
+Longitude          0
+Latitude           0
+Class              0
+dtype: int64
+                 Model  ...                                Parameters
+0  Logistic regression  ...              {'logisticregression__C': 1}
+1                  SVM  ...   {'svc__C': 1, 'svc__kernel': 'sigmoid'}
+2        Decision tree  ...  {'decisiontreeclassifier__max_depth': 2}
+3                  KNN  ...  {'kneighborsclassifier__n_neighbors': 3}
+
+[4 rows x 4 columns]
+SELECT DISTINCT LaunchSite FROM launches      LaunchSite
+0  CCAFS SLC 40
+1   VAFB SLC 4E
+2    KSC LC 39A
+SELECT LaunchSite, COUNT(*) AS launches, AVG(Class) AS success_rate FROM launches GROUP BY LaunchSite      LaunchSite  launches  success_rate
+0  CCAFS SLC 40        55      0.600000
+1    KSC LC 39A        22      0.772727
+2   VAFB SLC 4E        13      0.769231
+SELECT MIN(PayloadMass), MAX(PayloadMass), SUM(PayloadMass) FROM launches    MIN(PayloadMass)  MAX(PayloadMass)  SUM(PayloadMass)
+0             350.0           15600.0     549446.347059
+SELECT Serial, SUM(Class) AS successes FROM launches GROUP BY Serial ORDER BY successes DESC    Serial  successes
+0   B1049          6
+1   B1051          5
+2   B1059          4
+3   B1060          3
+4   B1058          3
+5   B1056          3
+6   B1048          3
+7   B1046          3
+8   B1047          2
+9   B1036          2
+10  B1035          2
+11  B1032          2
+12  B1031          2
+13  B1029          2
+14  B1021          2
+15  B1062          1
+16  B1045          1
+17  B1043          1
+18  B1042          1
+19  B1041          1
+20  B1040          1
+21  B1039          1
+22  B1038          1
+23  B1026          1
+24  B1025          1
+25  B1023          1
+26  B1022          1
+27  B1019          1
+28  B1013          1
+29  B1007          1
+30  B1006          1
+31  B1054          0
+32  B1050          0
+33  B1044          0
+34  B1037          0
+35  B1034          0
+36  B1030          0
+37  B1028          0
+38  B1020          0
+39  B1018          0
+40  B1017          0
+41  B1016          0
+42  B1015          0
+43  B1012          0
+44  B1011          0
+45  B1010          0
+46  B1008          0
+47  B1005          0
+48  B1004          0
+49  B1003          0
+50  B0007          0
+51  B0005          0
+52  B0003          0
+SELECT substr(Date,1,4) AS year, AVG(Class) AS success_rate FROM launches GROUP BY year    year  success_rate
+0  2010      0.000000
+1  2012      0.000000
+2  2013      0.000000
+3  2014      0.333333
+4  2015      0.333333
+5  2016      0.625000
+6  2017      0.833333
+7  2018      0.611111
+8  2019      0.900000
+9  2020      0.842105

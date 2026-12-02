@@ -1,0 +1,2 @@
+MIN(PayloadMass),MAX(PayloadMass),SUM(PayloadMass)
+350.0,15600.0,549446.3470588236

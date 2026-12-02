@@ -1,0 +1,5 @@
+Model,CV accuracy,Test accuracy,Parameters
+Logistic regression,0.8352380952380953,0.7777777777777778,{'logisticregression__C': 1}
+SVM,0.8628571428571428,0.8333333333333334,"{'svc__C': 1, 'svc__kernel': 'sigmoid'}"
+Decision tree,0.8485714285714285,0.7777777777777778,{'decisiontreeclassifier__max_depth': 2}
+KNN,0.7095238095238096,0.6666666666666666,{'kneighborsclassifier__n_neighbors': 3}
